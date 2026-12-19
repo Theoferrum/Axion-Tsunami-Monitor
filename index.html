@@ -254,16 +254,17 @@
     }
 
     async function getCount(q) {
-  try {
-    const url = `\( {PROXY}?q= \){encodeURIComponent(q)}&date=2d&size=1&key=${API_KEY}`;
-    const res = await fetch(url);
-    if (!res.ok) return 0;
-    const data = await res.json();
-    return data.total || 0;
-  } catch (e) {
-    return 0;
-  }
+      try {
+        const url = `${PROXY}?q=${encodeURIComponent(q)}&date=48h&size=1&key=${API_KEY}`;
+        const res = await fetch(url);
+        if (!res.ok) return 0;
+        const data = await res.json();
+        return data.total || 0;
+      } catch (e) {
+        return 0;
+      }
     }
+
 
     async function run() {
       document.getElementById('alert').innerHTML = 'Fetching… 🖕😜👌 🙄 - This is precisely why Aliens don’t visit… 🖖👽';
